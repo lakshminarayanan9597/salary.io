@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salaryfy.io</title>
+    <!-- Use Tailwind CSS for professional styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-4">
+
+    <!-- Main Container -->
+    <div class="bg-white rounded-xl shadow-lg w-full max-w-4xl p-6 md:p-10 my-8">
+
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <h1 class="text-4xl font-bold text-gray-800 tracking-tight">Salaryfy.io</h1>
+            <p class="text-xl text-gray-500 mt-2">Your journey to financial clarity and empowerment.</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex justify-center border-b border-gray-200 mb-8">
+            <button id="nav-salary" class="py-3 px-6 text-sm md:text-base font-medium text-gray-600 hover:text-indigo-600 border-b-2 border-transparent hover:border-indigo-500 transition-colors duration-200 focus:outline-none focus:text-indigo-600 focus:border-indigo-500 rounded-t-lg">
+                Salary Breakdown
+            </button>
+            <button id="nav-tax" class="py-3 px-6 text-sm md:text-base font-medium text-gray-600 hover:text-indigo-600 border-b-2 border-transparent hover:border-indigo-500 transition-colors duration-200 focus:outline-none focus:text-indigo-600 focus:border-indigo-500 rounded-t-lg">
+                Tax Info
+            </button>
+            <button id="nav-education" class="py-3 px-6 text-sm md:text-base font-medium text-gray-600 hover:text-indigo-600 border-b-2 border-transparent hover:border-indigo-500 transition-colors duration-200 focus:outline-none focus:text-indigo-600 focus:border-indigo-500 rounded-t-lg">
+                Financial Education
+            </button>
+        </nav>
+
+        <!-- Tab Contents -->
+        <main>
+            <!-- Salary Breakdown Section -->
+            <div id="salary-breakdown" class="tab-content active p-4 md:p-6 bg-gray-50 rounded-lg shadow-inner">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-6 text-center">Salary Breakdown Calculator</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label for="annual-salary" class="block text-sm font-medium text-gray-700">Enter your Annual Salary ($)</label>
+                        <input type="number" id="annual-salary" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3" placeholder="e.g., 60000">
+                    </div>
+                    
+                    <button id="calculate-btn" class="w-full bg-indigo-600 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-indigo-700 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Calculate
+                    </button>
+                </div>
+                
+                <div id="results" class="mt-8 space-y-4 hidden">
+                    <h3 class="text-xl font-medium text-gray-700">Your Breakdown:</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-lg p-5 shadow-sm">
+                            <p class="text-sm text-gray-500">Gross Annual</p>
+                            <p id="gross-annual" class="text-2xl font-bold text-gray-800 mt-1"></p>
+                        </div>
+                        <div class="bg-white rounded-lg p-5 shadow-sm">
+                            <p class="text-sm text-gray-500">Monthly Pay</p>
+                            <p id="monthly-pay" class="text-2xl font-bold text-gray-800 mt-1"></p>
+                        </div>
+                        <div class="bg-white rounded-lg p-5 shadow-sm">
+                            <p class="text-sm text-gray-500">Bi-weekly Pay</p>
+                            <p id="biweekly-pay" class="text-2xl font-bold text-gray-800 mt-1"></p>
+                        </div>
+                        <div class="bg-white rounded-lg p-5 shadow-sm">
+                            <p class="text-sm text-gray-500">Weekly Pay</p>
+                            <p id="weekly-pay" class="text-2xl font-bold text-gray-800 mt-1"></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-5 shadow-sm border-t-2 border-indigo-500">
+                        <p class="text-sm text-gray-500">Estimated Take-Home Pay (after tax)</p>
+                        <p id="take-home-pay" class="text-2xl font-bold text-indigo-600 mt-1"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Info Section -->
+            <div id="tax-info" class="tab-content p-4 md:p-6 bg-gray-50 rounded-lg shadow-inner">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4 text-center">Understanding Your Taxes</h2>
+                <div class="prose max-w-none">
+                    <p class="text-gray-600">
+                        Taxes are a mandatory contribution to state revenue, levied by the government on workers' income and business profits. They are essential for funding public services like infrastructure, education, and healthcare.
+                    </p>
+                    <h3 class="text-xl font-semibold mt-6 mb-2">Key Tax Types</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li><strong>Income Tax:</strong> A tax on personal income, often structured in progressive brackets. This means higher earners pay a larger percentage of their income in tax.</li>
+                        <li><strong>Social Security & Medicare Taxes:</strong> Payroll taxes that fund social security benefits and Medicare programs.</li>
+                        <li><strong>Sales Tax:</strong> A tax on the purchase of goods and services.</li>
+                        <li><strong>Property Tax:</strong> A tax on real estate.</li>
+                    </ul>
+                    <p class="mt-4 text-sm italic text-gray-500">
+                        Disclaimer: The information provided is for educational purposes only and does not constitute financial or legal advice. Consult a qualified professional for personalized guidance.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Financial Education Section -->
+            <div id="financial-education" class="tab-content p-4 md:p-6 bg-gray-50 rounded-lg shadow-inner">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4 text-center">Building Your Financial Foundation</h2>
+                <div class="prose max-w-none">
+                    <p class="text-gray-600">
+                        Financial literacy is the foundation of long-term security. Understanding how to manage your money is a powerful skill that can lead to greater freedom and opportunities.
+                    </p>
+                    <h3 class="text-xl font-semibold mt-6 mb-2">Essential Concepts</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>
+                            <strong>Budgeting:</strong> Creating a plan for your money. Track your income and expenses to understand where your money is going and make conscious spending decisions.
+                        </li>
+                        <li>
+                            <strong>Saving:</strong> Setting aside a portion of your income for future goals. A good rule of thumb is to save at least 15% of your income for retirement.
+                        </li>
+                        <li>
+                            <strong>Investing:</strong> Growing your wealth over time by putting your money into assets like stocks, bonds, or real estate. This allows your money to work for you.
+                        </li>
+                        <li>
+                            <strong>Managing Debt:</strong> Prioritize paying off high-interest debt first. Understand the difference between good debt (e.g., a mortgage) and bad debt (e.g., credit card debt).
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript for functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = {
+                'nav-salary': 'salary-breakdown',
+                'nav-tax': 'tax-info',
+                'nav-education': 'financial-education'
+            };
+
+            // Set the first tab as active on load
+            document.getElementById('nav-salary').classList.add('text-indigo-600', 'border-indigo-500');
+            document.getElementById('salary-breakdown').classList.add('active');
+
+            // Handle navigation clicks
+            Object.keys(navButtons).forEach(buttonId => {
+                document.getElementById(buttonId).addEventListener('click', () => {
+                    // Remove active styles from all buttons
+                    Object.keys(navButtons).forEach(id => {
+                        document.getElementById(id).classList.remove('text-indigo-600', 'border-indigo-500');
+                    });
+                    // Hide all tab contents
+                    Object.values(navButtons).forEach(contentId => {
+                        document.getElementById(contentId).classList.remove('active');
+                    });
+                    
+                    // Add active styles to the clicked button
+                    document.getElementById(buttonId).classList.add('text-indigo-600', 'border-indigo-500');
+                    // Show the corresponding tab content
+                    document.getElementById(navButtons[buttonId]).classList.add('active');
+                });
+            });
+
+            // Calculator logic
+            const annualSalaryInput = document.getElementById('annual-salary');
+            const calculateBtn = document.getElementById('calculate-btn');
+            const resultsDiv = document.getElementById('results');
+            const grossAnnualEl = document.getElementById('gross-annual');
+            const monthlyPayEl = document.getElementById('monthly-pay');
+            const biweeklyPayEl = document.getElementById('biweekly-pay');
+            const weeklyPayEl = document.getElementById('weekly-pay');
+            const takeHomePayEl = document.getElementById('take-home-pay');
+
+            calculateBtn.addEventListener('click', () => {
+                const annualSalary = parseFloat(annualSalaryInput.value);
+
+                if (isNaN(annualSalary) || annualSalary <= 0) {
+                    alert('Please enter a valid positive number for your salary.');
+                    return;
+                }
+
+                // Simple calculations (for demonstration purposes)
+                const monthlyPay = annualSalary / 12;
+                const biweeklyPay = annualSalary / 26;
+                const weeklyPay = annualSalary / 52;
+                
+                // Simplified tax deduction of 25%
+                const taxRate = 0.25;
+                const takeHomePay = annualSalary * (1 - taxRate);
+
+                // Update the UI with formatted results
+                const formatter = new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD',
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                });
+
+                grossAnnualEl.textContent = formatter.format(annualSalary);
+                monthlyPayEl.textContent = formatter.format(monthlyPay);
+                biweeklyPayEl.textContent = formatter.format(biweeklyPay);
+                weeklyPayEl.textContent = formatter.format(weeklyPay);
+                takeHomePayEl.textContent = formatter.format(takeHomePay);
+
+                // Show the results section
+                resultsDiv.classList.remove('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
